@@ -102,73 +102,19 @@ message.addEventListener('input',()=>{
   for (const topic of topics) topic.setAttribute('aria-pressed',String(topic.dataset.intro===intro));
   document.getElementById('form-status').textContent='';
 });
-const signature=document.querySelector('#initials');
-const pen=document.querySelector('#pen');
-const strokes=[...signature.querySelectorAll('path')].map(path=>{
-  const length=path.getTotalLength();
-  path.style.strokeDasharray=length+' '+length;
-  return {path,length,start:path.getPointAtLength(0),end:path.getPointAtLength(length)};
-});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let frame;
-function pose(x,y,lift=0,tilt=0){
-  pen.setAttribute('transform','translate('+x+' '+(y-lift)+') rotate('+tilt+')');
+const seal=document.querySelector('.seal');
+function stamp(){
+  if(reduced.matches || document.hidden) return;
+  seal.classList.remove('stamping');
+  void seal.offsetWidth;
+  seal.classList.add('stamping');
 }
-function finish(){
-  cancelAnimationFrame(frame);
-  for (const stroke of strokes) stroke.path.style.strokeDashoffset=0;
-  pose(184,-38,0,4);
-}
-function sign(){
-  if(reduced.matches || document.hidden){finish();return}
-  cancelAnimationFrame(frame);
-  const timings=[1520,990,355,770];
-  const startTime=performance.now()+300;
-  function draw(now){
-    let elapsed=Math.max(0,now-startTime);
-    for(let i=0;i<strokes.length;i++){
-      const {path,length,end}=strokes[i];
-      const progress=Math.min(1,Math.max(0,elapsed/timings[i]));
-      const fraction=progress-.55*Math.sin(2*Math.PI*progress)/(2*Math.PI);
-      path.style.strokeDashoffset=length*(1-fraction);
-      if(elapsed>=0 && elapsed<timings[i]){
-        const point=path.getPointAtLength(fraction*length);
-        pose(point.x,point.y,0,1.9*Math.sin(progress*2*Math.PI));
-      }
-      elapsed-=timings[i];
-      if(i<strokes.length-1){
-        const gap=i===0?140:240;
-        if(elapsed>=0 && elapsed<gap){
-          const t=elapsed/gap;
-          const lift=Math.sin(t*Math.PI);
-          const next=strokes[i+1].start;
-          const u=t*t*(3-2*t);
-          pose(end.x+(next.x-end.x)*u,end.y+(next.y-end.y)*u,32*lift,-2.8*lift);
-        }
-        elapsed-=gap;
-      }
-    }
-    // Lift the nib and park above the initials so the full flourish remains legible.
-    if(elapsed>=0){
-      const t=Math.min(1,elapsed/680);
-      const u=t*t*(3-2*t);
-      pose(411-227*u,264-302*u,64*Math.sin(Math.PI*u),4*u);
-    }
-    if(elapsed<680) frame=requestAnimationFrame(draw);
-    else finish();
-  }
-  draw(performance.now());
-}
-if(!reduced.matches){
-  for(const s of strokes) s.path.style.strokeDashoffset=s.length;
-  pose(strokes[0].start.x,strokes[0].start.y);
-}
-if(document.readyState==='complete') sign();
-else window.addEventListener('load',sign,{once:true});
-if(reduced.addEventListener)reduced.addEventListener('change',finish);
-else reduced.addListener(finish);
-document.querySelectorAll('a[href="#inicio"]').forEach(link=>link.addEventListener('click',()=>setTimeout(sign,320)));
-
+stamp();
+document.querySelectorAll('a[href="#inicio"]').forEach(link=>link.addEventListener('click',()=>{
+  clearTimeout(stamp.timer);
+  stamp.timer=setTimeout(stamp,450);
+}));
 
 const appointment = document.querySelector('#appointment');
 const dayInput = document.querySelector('#day');

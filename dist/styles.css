@@ -34,7 +34,7 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .header-call{min-height:45px;padding:11px 19px;letter-spacing:.01em}.header-call .icon{width:18px}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#081c32;color:white;min-height:clamp(515px,39vw,710px);display:grid;align-items:center}
 .scene{position:absolute;z-index:-1;inset:0}
-.scene img,.ink{display:block;position:absolute;width:100%;height:100%;left:0;top:0}
+.scene img{display:block;position:absolute;width:100%;height:100%;left:0;top:0}
 .scene:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,22,43,.47),rgba(5,22,46,.29) 38%,transparent 63%)}
 .hero-text{padding-block:clamp(58px,5.15vw,96px)}
 .kicker{display:flex;align-items:center;gap:17px;color:var(--gold);text-transform:uppercase;letter-spacing:.215em;font-weight:600;font-size:.83rem;line-height:1.5}
@@ -44,7 +44,7 @@ h1{font-size:clamp(4rem,6.68vw,7rem);line-height:1.02;letter-spacing:-.039em;mar
 .lead{max-width:450px;width:42%;color:#eef2f8;font-size:clamp(1.08rem,1.34vw,1.27rem);line-height:1.58;text-wrap:pretty}
 .hero .actions{margin-top:32px}
 .hero{border-bottom:1px solid #ecd29838}
-#pen{will-change:transform}
+
 input::placeholder,textarea::placeholder{color:#acbdce;opacity:1}
 .topics{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 13px}
 .topics button{color:#e0e8f2;border:1px solid #50677f;font-size:.89rem;padding:6px 11px;border-radius:4px}
@@ -129,7 +129,7 @@ footer .wrap{flex-wrap:wrap}footer p{order:3;width:100%}
 .header-call{padding:9px;min-height:41px;width:41px}.header-call span{display:none}
 .hero{display:block;background:#071a30}
 .scene{top:auto;right:0;bottom:0;height:clamp(255px,59vw,372px);width:100%;overflow:hidden}
-.scene img,.scene .ink{width:185%;height:100%;left:auto;right:0}
+.scene img{width:185%;height:100%;left:auto;right:0}
 .scene:after{background:linear-gradient(180deg,#071a30 0%,rgba(7,26,48,.85) 10%,transparent 46%)}
 .hero-text{padding:44px 0 clamp(246px,55vw,350px)}
 .kicker{font-size:.74rem;gap:13px}.kicker:before{width:32px}
@@ -354,3 +354,23 @@ details[open]>p{animation:enter .3s}
 #assist-feedback:not(:empty){color:var(--gold);margin-top:10px}
 @media(max-width:970px){.assist-section{grid-template-columns:1fr;gap:25px}.assist-intro{padding-top:0}}
 @media(max-width:560px){.assist-services-title{align-items:flex-start;flex-direction:column}.assist-section{padding-block:42px}.assist-choices,.assist-scenarios{grid-template-columns:1fr}.assist-choice{min-height:52px}.assist-app{padding:18px}.assist-actions .btn{flex:1 1 110px}.assist-buttons .btn{flex:1 1 auto}}
+
+/* Sello sobre la hoja */
+.seal{position:absolute;left:77%;top:54%;width:min(23vw,59%);max-width:355px;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-11deg);pointer-events:none}
+.seal svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.imprint{opacity:.94;mix-blend-mode:multiply}
+.stamp-tool{opacity:0;visibility:hidden}
+@media(max-width:970px){.seal{left:74%;width:24vw}}
+@media(max-width:760px){.seal{left:58%;top:57%;width:clamp(152px,39vw,230px)}}
+@media(prefers-reduced-motion:no-preference){
+  .stamping .stamp-tool{visibility:visible;animation:pressSeal 1.85s both}
+  .stamping .imprint{animation:transferInk 1.85s both}
+  @keyframes pressSeal{
+    0%,9%{visibility:visible;opacity:0;transform:translate(28%,-105%) scale(1.32) rotate(16deg);filter:drop-shadow(25px 44px 22px #130b0566)}
+    29%{opacity:1;transform:translate(4%,-15%) scale(1.16) rotate(4deg);filter:drop-shadow(14px 25px 13px #130b0566);animation-timing-function:ease-in}
+    46%,58%{opacity:1;transform:translate(0,0) scale(1);filter:drop-shadow(1px 3px 2px #130b0566)}
+    73%{opacity:1;transform:translate(10%,-30%) scale(1.14) rotate(5deg);filter:drop-shadow(16px 28px 16px #130b0555)}
+    95%,100%{visibility:visible;opacity:0;transform:translate(45%,-163%) scale(1.28) rotate(12deg);filter:drop-shadow(26px 46px 22px #130b0522)}
+  }
+  @keyframes transferInk{0%,45%{opacity:0}46%,60%{opacity:1}100%{opacity:.94}}
+}
