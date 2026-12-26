@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://escribano-martin-acosta-rocha.copperibis8192.chatgpt.site/sitemap.xml
