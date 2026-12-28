@@ -269,7 +269,7 @@ if(!reduced.matches && 'IntersectionObserver' in window){
       animate.unobserve(el);
     }
   },{threshold:.08});
-  document.querySelectorAll('.plan,.cards>* , .quotes figure').forEach((el,i)=>{
+  document.querySelectorAll('.plan,.cards>*').forEach((el,i)=>{
     el.style.setProperty('--lag',((i-1)%4)*65+'ms');
     animate.observe(el);
   });

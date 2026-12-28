@@ -12,7 +12,8 @@ Sitio web profesional para un escribano público de Rocha, Uruguay. Proyecto de 
 - Indicador de atención en tiempo real con zona horaria America/Montevideo, horarios de verano e invierno y pausa de mediodía.
 - Solicitud de entrevista desde el asistente con motivo editable, fecha y hora de preferencia. Martín confirma la disponibilidad.
 - Mapa orientativo integrado, controles de zoom y enlace a Google Maps.
-- Tarjeta digital vCard, código QR y reseñas de Google.
+- Tarjeta digital vCard y código QR.
+- Carrusel de reseñas de Google con pausa, gestos táctiles y navegación por teclado. Las cuatro opiniones y la calificación son estáticas.
 - Navegación por teclado, enlaces accesibles y respeto a la preferencia de movimiento reducido.
 
 ## Tecnologías y estructura
@@ -26,6 +27,7 @@ dist/
   hours.js         # Horarios y estado de atención
   app.js           # Formularios e interacciones
   assistant.js     # Asistente de trámites
+  reviews.js       # Carrusel de reseñas
   assets/         # Imágenes, logotipo y QR
   martin-acosta.vcf
   robots.txt
@@ -33,6 +35,7 @@ dist/
 tests/
   hours.test.cjs   # Pruebas de reglas de horario
   assistant.test.cjs # Combinaciones de consultas y enlaces
+  reviews.test.cjs   # Rotación, controles y gestos del carrusel
 ```
 
 ## Ejecución local
@@ -56,7 +59,7 @@ node --test tests/*.test.cjs
 - Configurar fechas excepcionales confirmadas por el escritorio.
 - Preparar el dominio propio y la optimización local para buscadores después de la aprobación del profesional.
 
-El estado de atención se calcula según el horario habitual; no verifica presencia física ni feriados especiales. Las solicitudes abren aplicaciones de comunicación y no reservan turnos automáticamente. El mapa integrado es orientativo. El código de este repositorio corresponde a la versión 16 publicada; los cambios futuros del repositorio no se despliegan automáticamente en el sitio.
+El estado de atención se calcula según el horario habitual; no verifica presencia física ni feriados especiales. Las solicitudes abren aplicaciones de comunicación y no reservan turnos automáticamente. El mapa integrado es orientativo. El código de este repositorio corresponde a la versión 17 publicada; los cambios futuros del repositorio no se despliegan automáticamente en el sitio.
 
 Los elementos gráficos y la identidad profesional están destinados a este proyecto. No se concede una licencia abierta de reutilización.
 
