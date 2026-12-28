@@ -6,7 +6,7 @@ Sitio web profesional para un escribano público de Rocha, Uruguay. Proyecto de 
 
 ## Funcionalidades
 
-- Diseño responsive con identidad visual propia, ilustración de fachada y pluma animada que dibuja el monograma MA con trazos caligráficos.
+- Diseño responsive con identidad visual propia, retrato profesional, ilustración de fachada y pluma animada que dibuja el monograma MA con trazos caligráficos.
 - Siete servicios notariales con consultas por WhatsApp y correo.
 - Asistente de trámites en tres pasos con orientación preliminar y mensaje editable, sin envío automático.
 - Indicador de atención en tiempo real con zona horaria America/Montevideo, horarios de verano e invierno y pausa de mediodía.
@@ -56,6 +56,10 @@ node --test tests/*.test.cjs
 - Configurar fechas excepcionales confirmadas por el escritorio.
 - Preparar el dominio propio y la optimización local para buscadores después de la aprobación del profesional.
 
-El estado de atención se calcula según el horario habitual; no verifica presencia física ni feriados especiales. Las solicitudes abren aplicaciones de comunicación y no reservan turnos automáticamente. El mapa integrado es orientativo. El código de este repositorio corresponde a la versión 12 publicada; los cambios futuros del repositorio no se despliegan automáticamente en el sitio.
+El estado de atención se calcula según el horario habitual; no verifica presencia física ni feriados especiales. Las solicitudes abren aplicaciones de comunicación y no reservan turnos automáticamente. El mapa integrado es orientativo. El código de este repositorio corresponde a la versión 14 publicada; los cambios futuros del repositorio no se despliegan automáticamente en el sitio.
 
 Los elementos gráficos y la identidad profesional están destinados a este proyecto. No se concede una licencia abierta de reutilización.
+
+## Cartografía
+
+Los contornos de Uruguay y Rocha se trazaron con datos de [Natural Earth](https://www.naturalearthdata.com/) distribuidos en [Highcharts Map Collection](https://github.com/highcharts/map-collection-dist/blob/master/countries/uy/uy-all.geo.json) (UY 2.3.3, © 2026 Highsoft AS). La marca de la capital es orientativa.
