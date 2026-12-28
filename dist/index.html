@@ -149,6 +149,13 @@
     <div data-assist-panel hidden>
       <h3 tabindex="-1">Su consulta está preparada</h3>
       <p class="assist-topic" id="assist-summary"></p>
+      <div class="assist-interview">
+        <a class="btn navy" href="#appointment" id="assist-appointment" aria-describedby="assist-appointment-note">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
+          Solicitar entrevista
+        </a>
+        <p class="assist-muted" id="assist-appointment-note">El trámite será el motivo de la entrevista. Podrá editarlo.</p>
+      </div>
       <div class="assist-checklist"><strong>Información útil para conversar con Martín</strong><ul id="assist-prepare"></ul></div>
       <label for="assist-message">Revise o edite el mensaje antes de enviarlo</label>
       <textarea id="assist-message" rows="7" maxlength="1800"></textarea>
@@ -171,11 +178,15 @@
 <section class="wrap agenda" id="horarios"><div><h2>Horarios de atención</h2><div class="live" hidden></div><small class="notice">Hora de Uruguay. En feriados, confirme antes de concurrir.</small>
 <div class="season" id="winter"><h3>Invierno <small>Marzo a diciembre</small></h3><p>Lunes a jueves de 9:00 a 12:00 y de 14:00 a 18:00.<br>Viernes de 9:00 a 12:00.</p></div>
 <div class="season" id="summer"><h3>Verano <small>Enero y febrero</small></h3><p>Lunes a jueves de 8:30 a 13:30.</p></div></div>
-<form id="appointment" hidden><h3>Solicitar una entrevista</h3><p>Elija una fecha y una hora de preferencia. Martín le confirmará la disponibilidad.</p>
+<form id="appointment" tabindex="-1" aria-labelledby="appointment-title" hidden><h3 id="appointment-title">Solicitar una entrevista</h3><p>Elija una fecha y una hora de preferencia. Martín le confirmará la disponibilidad.</p>
 <label for="visitor">Nombre</label><input id="visitor" required maxlength="80" autocomplete="name" placeholder="Su nombre">
 <div class="schedule"><div><label for="day">Fecha</label><input id="day" type="date" required></div><div><label for="slot">Hora de Uruguay</label><select id="slot" required disabled><option value="">Elija la fecha</option></select></div></div>
 <p id="hint" role="status"></p>
-<label for="reason">Motivo de la entrevista (opcional)</label><input id="reason" maxlength="180" placeholder="Por ejemplo, compraventa de una casa">
+<label for="reason">Motivo de la entrevista (opcional)</label><input id="reason" maxlength="180" placeholder="Por ejemplo, compraventa de una casa" aria-describedby="reason-note">
+<div class="reason-help" hidden>
+  <p class="note" id="reason-note" role="status"></p>
+  <button type="button" id="use-topic" hidden></button>
+</div>
 <div class="actions"><button type="submit" class="btn navy" value="whatsapp"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</button><button class="btn border" type="submit" value="email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Correo electrónico</button></div>
 <p class="note" id="confirmation" role="status">Revise y envíe la solicitud en la aplicación elegida. La hora queda sujeta a confirmación.</p></form></section>
 <section id="escritorio" class="wrap office">

@@ -17,7 +17,16 @@ const Tramitador = (() => {
     return ['Hola, Martín. Quisiera realizar una consulta notarial.','','Trámite: '+t.name,'Situación: '+stage,'Documentación: '+documentation,...(extra?['Detalles: '+extra]:[]),'','¿Podría orientarme sobre los próximos pasos, la documentación necesaria y cómo coordinar una consulta?'].join('\n');
   };
   const links = text=>({whatsapp:'https://wa.me/59899872864?text='+encodeURIComponent(text),email:'mailto:martinacosta@vera.com.uy?subject='+encodeURIComponent('Consulta notarial')+'&body='+encodeURIComponent(text)});
-  return {topics,message,links};
+  // Solo se propone el tipo de trámite. El mensaje y sus detalles quedan en el asistente.
+  function appointmentReason(index,current,previous){
+    const topic=topics[index]?.name;
+    if(!topic)throw new TypeError('Seleccione un trámite');
+    if(current.trim() && current!==previous && current!==topic){
+      return {value:current,alternative:topic};
+    }
+    return {value:topic,alternative:''};
+  }
+  return {topics,message,links,appointmentReason};
 })();
 if(typeof module==='object' && module.exports)module.exports=Tramitador;
 else {
@@ -25,6 +34,43 @@ else {
   if(box){
     const $=sel=>box.querySelector(sel), topicGrid=$('.assist-choices'), scenarios=$('#assist-scenarios'), summary=$('#assist-summary'), review=$('#assist-message'), detail=$('#assist-details'), doc=$('#assist-doc'), steps=[...box.querySelectorAll('[data-assist-step]')], panels=[...box.querySelectorAll('[data-assist-panel]')], next=$('#assist-next'), back=$('#assist-back'), progress=$('#assist-progress'), feedback=$('#assist-feedback');
     let index=null,stage='',step=0;
+    const reason=document.querySelector('#reason');
+    const help=document.querySelector('.reason-help');
+    const reasonNote=document.querySelector('#reason-note');
+    const useTopic=document.querySelector('#use-topic');
+    const confirmation=document.querySelector('#confirmation');
+    const initialConfirmation=confirmation.textContent;
+    let lastSuggestion='';
+    function clearSuggestion(){
+      if(lastSuggestion && reason.value===lastSuggestion)reason.value='';
+      lastSuggestion='';
+      help.hidden=true;
+      reasonNote.textContent='';
+      useTopic.hidden=true;
+    }
+    function applyTopic(replace=false){
+      const {value,alternative}=Tramitador.appointmentReason(index,replace?'':reason.value,lastSuggestion);
+      reason.value=value;
+      lastSuggestion=alternative?'':value;
+      help.hidden=false;
+      reasonNote.textContent=alternative?'Se conservó el motivo que escribió.':'El asistente completó el motivo. Puede editarlo.';
+      useTopic.hidden=!alternative;
+      useTopic.textContent=alternative?'Usar «'+alternative+'»':'';
+      confirmation.textContent=initialConfirmation;
+    }
+    $('#assist-appointment').addEventListener('click',event=>{
+      if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      if(step===2 && index!==null)applyTopic();
+    });
+    useTopic.addEventListener('click',()=>{
+      applyTopic(true);
+      reason.focus();
+    });
+    reason.addEventListener('input',()=>{
+      lastSuggestion='';
+      help.hidden=true;
+      reasonNote.textContent='';
+    });
     function makeChoice(text,handler){
       const button=document.createElement('button');button.type='button';button.className='assist-choice';button.textContent=text;button.setAttribute('aria-pressed','false');button.addEventListener('click',handler);return button;
     }
@@ -33,6 +79,7 @@ else {
     });
     function choose(i,advance){
       if(i!==index){
+        clearSuggestion();
         index=i;stage='';doc.value='';detail.value='';
         [...topicGrid.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
         const t=Tramitador.topics[i];
@@ -76,6 +123,7 @@ else {
     doc.addEventListener('change',updateNext);
     review.addEventListener('input',syncLinks);
     $('#assist-reset').addEventListener('click',()=>{
+      clearSuggestion();
       index=null;stage='';doc.value='';detail.value='';review.value='';[...topicGrid.children].forEach(b=>b.setAttribute('aria-pressed','false'));show(0);
     });
     $('#assist-copy').addEventListener('click',async()=>{

@@ -396,3 +396,17 @@ details[open]>p{animation:enter .3s}
   .office-place{padding-right:51px}
   .locator{--size:48px}
 }
+
+/* Acceso a la agenda desde el resumen del trámite */
+.assist-interview{margin:14px 0 20px;display:flex;align-items:center;gap:16px}
+.assist-interview .btn{flex:none;padding:12px 16px;min-height:48px;background:#e4c68f09}
+.assist-interview .btn:hover{background:#e4c68f19}
+.assist-interview .assist-muted{line-height:1.45;text-wrap:pretty}
+#appointment{scroll-margin-top:14px}
+#appointment:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.reason-help{margin:-9px 0 18px}
+.reason-help .note{margin:0}
+#use-topic{color:var(--gold);font-size:.95rem;text-align:left;text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px}
+@media(max-width:600px),(min-width:971px) and (max-width:1140px){
+  .assist-interview{flex-direction:column;align-items:stretch;text-align:center;gap:8px}
+}

@@ -28,3 +28,26 @@ test('Los detalles son opcionales y se limitan a 500 caracteres',()=>{
  assert.ok(!a.message(0,t.options[0],'No estoy seguro','   ').includes('Detalles:'));
  assert.ok(!a.message(0,t.options[0],'No estoy seguro','x'.repeat(501)).includes('x'.repeat(501)));
 });
+
+for (const [i,topic] of a.topics.entries()) {
+  test('Entrevista con el motivo editable · '+topic.short,()=>{
+    assert.deepEqual(a.appointmentReason(i,'',''),{value:topic.name,alternative:''});
+    assert.ok(topic.name.length<=180);
+  });
+}
+test('Sugiere el nuevo trámite cuando el anterior era automático',()=>{
+  const previous=a.topics[0].name;
+  assert.deepEqual(a.appointmentReason(1,previous,previous),{value:a.topics[1].name,alternative:''});
+});
+test('Preserva el texto manual y ofrece usar el trámite como alternativa',()=>{
+  const reason='Mi consulta en Rocha';
+  assert.deepEqual(a.appointmentReason(2,reason,''),{value:reason,alternative:a.topics[2].name});
+});
+test('Ignora espacios y no duplica la sugerencia actual',()=>{
+  const expected={value:a.topics[0].name,alternative:''};
+  assert.deepEqual(a.appointmentReason(0,'   ',''),expected);
+  assert.deepEqual(a.appointmentReason(0,a.topics[0].name,''),expected);
+});
+test('Requiere un trámite válido para copiar el motivo',()=>{
+  for(const value of [null,-1,99])assert.throws(()=>a.appointmentReason(value,'',''),TypeError);
+});
