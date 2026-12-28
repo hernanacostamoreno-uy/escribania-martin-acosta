@@ -59,7 +59,7 @@ node --test tests/*.test.cjs
 - Configurar fechas excepcionales confirmadas por el escritorio.
 - Preparar el dominio propio y la optimización local para buscadores después de la aprobación del profesional.
 
-El estado de atención se calcula según el horario habitual; no verifica presencia física ni feriados especiales. Las solicitudes abren aplicaciones de comunicación y no reservan turnos automáticamente. El mapa integrado es orientativo. El código de este repositorio corresponde a la versión 17 publicada; los cambios futuros del repositorio no se despliegan automáticamente en el sitio.
+El estado de atención se calcula según el horario habitual; no verifica presencia física ni feriados especiales. Las solicitudes abren aplicaciones de comunicación y no reservan turnos automáticamente. El mapa integrado es orientativo. El código de este repositorio corresponde a la versión 18 publicada; los cambios futuros del repositorio no se despliegan automáticamente en el sitio.
 
 Los elementos gráficos y la identidad profesional están destinados a este proyecto. No se concede una licencia abierta de reutilización.
 
